@@ -1,0 +1,31 @@
+
+    public static void main(String[] var0){
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Object> al = new ArrayList<>();
+
+    int lista;
+    do{
+        System.out.println("sistema da biblioteca");
+        System.out.println("livros");
+        System.out.println("usuário");
+        System.out.println("relatórios");
+        System.out.println("aluguel");
+        System.out.println("sair");
+        System.out.println("opções:");
+
+    Scanner list;
+    lista = list.nextInt();
+    list.nextLine();
+    switch (lista){
+        case 0: 
+        System.out.println("fechando o sistema");
+        break;
+        case 1:
+        
+    }
+    }
+
+        sc.close();
+    }
+
+}

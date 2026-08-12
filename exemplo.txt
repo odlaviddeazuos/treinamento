@@ -1,0 +1,142 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Funcionario { //registro de funcionários
+    String nome;
+    int matricula;
+    int tipo;     /*  Tipo do funcionário
+                      1 = normal
+                      2 = comissão
+                      3 = produção*/
+
+    double salarioFixo = 1621.0; //salário mínimo
+    double extra;
+    double salarioFinal;
+}
+
+public class FolhaPagamento {
+
+    public static void main(String[] args) { 
+
+        Scanner ler = new Scanner(System.in);
+        ArrayList<Funcionario> lista = new ArrayList<>();
+        int opcao;
+
+        do {//menu principal
+            System.out.println("\n=== FOLHA DE PAGAMENTO ===");
+            System.out.println("1 - Funcionário comum");
+            System.out.println("2 - Funcionário por comissão");
+            System.out.println("3 - Funcionário de produção");
+            System.out.println("4 - Gerar folha de pagamento");
+            System.out.println("0 - Sair");
+            System.out.print("Opção: ");
+            opcao = ler.nextInt();
+            ler.nextLine();
+
+            switch (opcao) { 
+
+                case 1: {//cadastro de funcionário comum
+                    Funcionario fun = new Funcionario();
+
+                    System.out.print("Nome: ");
+                    fun.nome = ler.nextLine();
+
+                    System.out.print("Matrícula: ");
+                    fun.matricula = ler.nextInt();
+                    ler.nextLine();
+
+                    fun.tipo = 1;
+                    fun.extra = 0;
+                    fun.salarioFinal = fun.salarioFixo;
+
+                    lista.add(fun);
+
+                    System.out.println("Funcionário comum cadastrado!");
+                    break;
+                }
+
+                case 2: {//cadastro de funcionário por comissão
+                    Funcionario fun = new Funcionario();
+
+                    System.out.print("Nome: ");
+                    fun.nome = ler.nextLine();
+                    System.out.print("Matrícula: ");
+                    fun.matricula = ler.nextInt();
+                    System.out.print("Qual o valor das vendas? ");
+                    double vendas = ler.nextDouble();
+                    System.out.print("Qual a comissão percentual? ");
+                    double porcentagem = ler.nextDouble();
+                    ler.nextLine();
+
+                    fun.tipo = 2;
+                    fun.extra = (vendas * porcentagem) / 100;
+                    fun.salarioFinal = fun.salarioFixo + fun.extra;
+
+                    lista.add(fun);
+
+                    System.out.println("Funcionário por comissão cadastrado!");
+                    break;
+                }
+
+                case 3: {//cadastro de funcionário de produção
+                    Funcionario fun = new Funcionario();
+
+                    System.out.print("Nome: ");
+                    fun.nome = ler.nextLine();
+                    System.out.print("Matrícula: ");
+                    fun.matricula = ler.nextInt();
+                    System.out.print("Qual a quantidade de peças? ");
+                    int quant = ler.nextInt();
+                    System.out.print("Qual o valor da peça? ");
+                    double valorPeca = ler.nextDouble();
+                    ler.nextLine();
+
+                    fun.tipo = 3;
+                    fun.extra = quant * valorPeca;
+                    fun.salarioFinal = fun.salarioFixo + fun.extra;
+
+                    lista.add(fun);
+
+                    System.out.println("Funcionário de produção cadastrado!");
+                    break;
+                }
+
+                case 4: {//mostra a folha de pagamento
+                    System.out.println("\n=== FOLHA DE PAGAMENTO ===");
+                    System.out.println("Total de pessoas cadastradas: " + lista.size());
+
+                    for (Funcionario fun : lista) {
+
+                        System.out.println("\nNome: " + fun.nome);
+                        System.out.println("Matrícula: " + fun.matricula);
+                        System.out.println("Salário Fixo: " + fun.salarioFixo);
+
+                        if (fun.tipo == 1) {
+                            System.out.println("Sem extra.");
+                        } 
+                        else if (fun.tipo == 2) {
+                            System.out.println("Comissão: " + fun.extra);
+                        } 
+                        else if (fun.tipo == 3) {
+                            System.out.println("Produtividade: " + fun.extra);
+                        }
+
+                        System.out.println("Salário final: " + fun.salarioFinal);
+                    }
+
+                    break;
+                }
+
+                case 0://fecha o sistema
+                    System.out.println("Fechando o sistema...");
+                    break;
+
+                default:
+                    System.out.println("Inválido!");
+            }
+
+        } while (opcao != 0);
+
+        ler.close();
+    }
+}
